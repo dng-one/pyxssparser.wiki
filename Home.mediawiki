@@ -12,6 +12,13 @@ The below cases will be covered by this parser/scanner:
               </script>`
 2. XSS source assigned to a function return value<br/>
              `<script>
+              function foo1(){
+              return document.URL; /* return value has XSS source*/
+              }
+              function foo2(){
+              var x=document.cookie
+              return x; /* return value has tainted variable */
+              }
               </script>`
 3. XSS source passed to XSS sink function<br/>
              `<script>
