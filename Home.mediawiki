@@ -9,6 +9,7 @@ The below cases will be covered by this parser/scanner:
               var x=document.URL; /*global variable declared*/ 
               y=document.cookie; /*undeclared variable inside script block is global*/ 
               function foo(){ z=document.URL /*undeclared local variable is global*/ } 
+              var g=new function(){this.x= document.URL}; /* g.x is global */
               </script>`
 2. XSS source assigned to a function return value<br/>
              `<script>
