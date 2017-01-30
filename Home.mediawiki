@@ -20,6 +20,8 @@ The below cases will be covered by this parser/scanner:
               var x=document.cookie
               return x; /* return value has tainted variable */
               }
+              var g = function foo(){var x= document.URL;return x}; /*anonymous tainted function (foo) assigned to global variable*/
+              var g = function(){var x= document.URL;return x}; /*anonymous tainted function (unnamed) assigned to global variable*/
               </script>`
 3. XSS source passed to XSS sink function<br/>
              `<script>
