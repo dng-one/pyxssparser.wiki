@@ -1,4 +1,4 @@
-Welcome to the pynarcissus wiki!
+Welcome to the pyxssparser wiki!
 
 PyNarcissus is a standard Javascript parser created by JT Olds in Python. Here it is customized to perform some XSS taint detection. The Original Narcissus parser was written in Javascript by Brendan Eich (Javascript creator). This fork maintains the same structure and approach used in Narcissus, except adding few methods and variables to track taint propagation for any Cross Site Scripting scenario. The basic approach is to add a flag to the Node class(which represents the parsed JS Function or JS Variable) and then update the flag as and when XSS source is assigned to a Variable or a Function return value. 
 
