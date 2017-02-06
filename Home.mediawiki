@@ -4,37 +4,44 @@ PyNarcissus is a standard Javascript parser created by JT Olds in Python. Here i
 
 The below cases will be covered by this parser/scanner:
 
-1. XSS source assigned to a global variable <br/>
+A. XSS source assigned to a global variable <br/>
              `<script>
-              var x=document.URL; /*global variable declared*/ 
-              y=document.cookie; /*undeclared variable inside script block is global*/ 
-              function foo(){ z=document.URL /*undeclared local variable is global*/ } 
-              var g=new function(){this.x= document.URL}; /* g.x is global */
+              (1)var x=document.URL; /*global variable declared*/ 
+
+              (2)y=document.cookie; /*undeclared variable inside script block is global*/ 
+
+              (3)function foo(){ z=document.URL /*undeclared local variable is global*/ } 
+
+              (4)var g=new function(){this.x= document.URL}; /* g.x is global */
               </script>`
-2. XSS source assigned to a function return value<br/>
+B. XSS source assigned to a function return value<br/>
              `<script>
-              function foo1(){
+           (5)function foo1(){
               return document.URL; /* return value has XSS source*/
               }
-              function foo2(){
+           (6)function foo2(){
               var x=document.cookie
               return x; /* return value has tainted variable */
               }
-              var g = function foo(){
+           (7)var g = function foo(){
                   var x= document.URL;
                   return x;
-                  }; /*anonymous tainted function (foo) assigned to global variable*/
-              var g = function(){
+                  }; /*anonymous tainted function (foo)*/
+           (8)var g = function(){
                   var x= document.URL;
                   return x
-                  }; /*anonymous tainted function (unnamed) assigned to global variable*/
-              var g = (function(){ 
+                  }; /*anonymous tainted function (unnamed)*/
+           (9)var g = (function(){
+                  var x= document.URL;
+                  return x
+                  }); /*anonymous tainted function inside grouping operator*/
+           (10)var g = (function(){ 
                   return document.URL;
-                  })(); /*anonymous & tainted immediately-invoked function expression assigned to global variable*/
+                  })(); /*anonymous & tainted immediately-invoked function expression*/
               </script>`
-3. XSS source passed to XSS sink function<br/>
+C. XSS source passed to XSS sink function<br/>
              `<script>
               </script>`
-4. XSS source assigned to XSS sink within function<br/>
+D. XSS source assigned to XSS sink within function<br/>
              `<script>
               </script>`
