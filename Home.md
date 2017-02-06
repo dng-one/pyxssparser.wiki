@@ -6,12 +6,12 @@ The below cases will be covered by this parser/scanner:
 
 A. XSS source assigned to a global variable <br/>
              
-           (1)var x=document.URL; /*global variable declared*/ 
+           (1)var x=document.URL; /*global variable declared*/
 
-           (2)y=document.cookie; /*undeclared variable inside script block is global*/ 
+           (2)y=document.cookie; /*undeclared variable inside script block is global*/
 
-           (3)function foo(){ z=document.URL } /*undeclared local variable is global*/ 
-
+           (3)function foo(){ z=document.URL; } /*undeclared local variable is global*/ 
+           
            (4)var g=new function(){ this.x = document.URL}; /* g.x is global */
               
 B. XSS source assigned to a function return value<br/>
@@ -40,8 +40,6 @@ B. XSS source assigned to a function return value<br/>
                   })(); /*anonymous & tainted immediately-invoked function expression*/
              
 C. XSS source passed to XSS sink function<br/>
-             `<script>
-              </script>`
+            
 D. XSS source assigned to XSS sink within function<br/>
-             `<script>
-              </script>`
+            
