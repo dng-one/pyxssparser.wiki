@@ -5,17 +5,17 @@ PyNarcissus is a standard Javascript parser created by JT Olds in Python. Here i
 The below cases will be covered by this parser/scanner:
 
 A. XSS source assigned to a global variable <br/>
-             `<script>
+             
            (1)var x=document.URL; /*global variable declared*/ 
 
            (2)y=document.cookie; /*undeclared variable inside script block is global*/ 
 
-           (3)function foo(){ z=document.URL /*undeclared local variable is global*/ } 
+           (3)function foo(){ z=document.URL } /*undeclared local variable is global*/ 
 
-           (4)var g=new function(){this.x= document.URL}; /* g.x is global */
-              </script>`
+           (4)var g=new function(){ this.x = document.URL}; /* g.x is global */
+              
 B. XSS source assigned to a function return value<br/>
-             `<script>
+             
            (5)function foo1(){
               return document.URL; /* return value has XSS source*/
               }
@@ -38,7 +38,7 @@ B. XSS source assigned to a function return value<br/>
            (10)var g = (function(){ 
                   return document.URL;
                   })(); /*anonymous & tainted immediately-invoked function expression*/
-              </script>`
+             
 C. XSS source passed to XSS sink function<br/>
              `<script>
               </script>`
