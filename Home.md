@@ -4,7 +4,7 @@ PyNarcissus is a standard Javascript parser created by JT Olds in Python. Here i
 
 The below cases will be covered by this parser/scanner:
 
-A. XSS source assigned to a global variable <br/>
+A. XSS source assigned to a global variable or XSS sink property<br/>
              
            (1)var x=document.URL; /*global variable declared*/
 
@@ -13,33 +13,37 @@ A. XSS source assigned to a global variable <br/>
            (3)function foo(){ z=document.URL; } /*undeclared local variable is global*/ 
            
            (4)var g=new function(){ this.x = document.URL}; /* g.x is global */
+            
+           (5)document.getElementById('foo').innerHTML=document.URL; /*innerHTML is a sink*/
               
 B. XSS source assigned to a function return value<br/>
              
-           (5)function foo1(){
+           (6)function foo1(){
               return document.URL; /* return value has XSS source*/
               }
-           (6)function foo2(){
+           (7)function foo2(){
               var x=document.cookie
               return x; /* return value has tainted variable */
               }
-           (7)var g = function foo(){
+           (8)var g = function foo(){
                   var x= document.URL;
                   return x;
                   }; /*anonymous tainted function (foo)*/
-           (8)var g = function(){
+           (9)var g = function(){
                   var x= document.URL;
                   return x
                   }; /*anonymous tainted function (unnamed)*/
-           (9)var g = (function(){
+          (10)var g = (function(){
                   var x= document.URL;
                   return x
                   }); /*anonymous tainted function inside grouping operator*/
-           (10)var g = (function(){ 
+          (11)var g = (function(){ 
                   return document.URL;
                   })(); /*anonymous & tainted immediately-invoked function expression*/
              
-C. XSS source passed to XSS sink function<br/>
-            
-D. XSS source assigned to XSS sink within function<br/>
-            
+C. XSS source passed to a XSS sink function<br/>
+             
+          (12)function foo(){
+              document.write(document.URL); /* XSS source infects an XSS sink*/
+              }
+              
